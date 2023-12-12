@@ -22,7 +22,7 @@ typedef struct player_s {
 } player_t;
 
 typedef struct linked_list_s {
-    void *data;
+    char *data;
     struct linked_list_s *next;
 } linked_list_t;
 

@@ -5,14 +5,12 @@
 ** delete.c
 */
 
-
-
 #include "organized.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
-int del2(linked_list_t *current, linked_list_t
+void del2(linked_list_t *current, linked_list_t
     *previous, linked_list_t **begin)
 {
     if (previous == NULL) {

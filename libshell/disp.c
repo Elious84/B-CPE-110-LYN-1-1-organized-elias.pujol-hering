@@ -7,16 +7,20 @@
 
 
 #include "organized.h"
+
 #include <stdlib.h>
 #include <stdio.h>
 
 int disp(void *data, char **args)
 {
-    linked_list_t **begin = (linked_list_t **)data;
-    linked_list_t *current = *begin;
+    linked_list_t *begin = (linked_list_t *)data;
+    linked_list_t *current = begin;
 
-    while (current != NULL) {
-        printf("%d ", *(int *)current->data);
+    if (data == NULL)
+        printf("data is null\n");
+    printf("data %s\n", (char *)((linked_list_t *)data)->data);
+    while (begin != NULL) {
+        printf("data %s ", (char *)current->data);
         current = current->next;
     }
     printf("NULL\n");

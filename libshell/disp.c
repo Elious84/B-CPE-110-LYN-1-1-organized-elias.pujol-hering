@@ -13,8 +13,8 @@
 
 int disp(void *data, char **args)
 {
-    linked_list_t *begin = (linked_list_t *)data;
-    linked_list_t *current = begin;
+    linked_list_t **begin = (linked_list_t **)data;
+    linked_list_t *current = *begin;
 
     if (data == NULL)
         printf("data is null\n");

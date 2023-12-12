@@ -10,6 +10,20 @@
 #include <stdio.h>
 #include <string.h>
 
+void del3(linked_list_t *current)
+{
+    my_putstr(current->data);
+    my_putstr(" n°");
+    my_put_nbr(current->id);
+    my_putstr(" - ");
+    my_putchar('"');
+    my_putstr(current->element);
+    my_putchar('"');
+    my_putchar(' ');
+    my_putstr("deleted");
+    my_putchar('\n');
+}
+
 void del2(linked_list_t *current, linked_list_t
     *previous, linked_list_t **begin)
 {
@@ -29,7 +43,8 @@ int del(void *data, char **args)
     linked_list_t *previous = NULL;
 
     while (current != NULL) {
-        if (strcmp(current->data, args[1]) == 0) {
+        if (current->id == my_atoi(args[0])) {
+            del3(current);
             del2(current, previous, begin);
         }
         previous = current;

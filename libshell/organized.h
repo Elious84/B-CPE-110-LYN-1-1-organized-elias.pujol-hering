@@ -8,22 +8,25 @@
 #ifndef BOOTSTRAP_H
     #define BOOTSTRAP_H
 
-
-typedef enum type {
-    CHAR,
-    STRING,
-    INTEGER,
-    PLAYER
-} type_t;
-
-typedef struct player_s {
-    char *name;
-    int lvl;
-} player_t;
+typedef struct arg {
+    int i;
+    int id;
+} arg_t;
 
 typedef struct linked_list_s {
     char *data;
+    char *element;
+    int id;
     struct linked_list_s *next;
 } linked_list_t;
+
+int my_atoi(const char *str);
+int my_strlen(char const *str);
+int my_putstr(char const *str);
+char *my_strdup(char const *src);
+void my_putchar(char c);
+void my_put_nbr(int nb);
+int my_strmaj(char *str);
+int my_strmin(char *str);
 
 #endif /* BOOTSTRAP_H */

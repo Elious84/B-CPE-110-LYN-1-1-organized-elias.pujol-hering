@@ -10,6 +10,14 @@ SRC_MYLS	=	main.c \
 				libshell/add.c \
 				libshell/delete.c \
 				libshell/disp.c \
+				libshell/my_strmaj.c \
+				libshell/my_strmin.c \
+				libshell/my_strlen.c \
+				libshell/my_putstr.c \
+				libshell/my_strdup.c \
+				libshell/my_putchar.c \
+				libshell/my_put_nbr.c \
+				libshell/my_atoi.c \
 				libshell/sort.c
 
 

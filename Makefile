@@ -26,7 +26,7 @@ CFLAGS = -Wall -I${INC_DIR}
 OBJ_LIB = ${SRC_LIB:.c=.o}
 OBJ_MYLS = ${SRC_MYLS:.c=.o}
 C_VERSION = -std=c99
-NAME = organised
+NAME = organized
 
 all: $(NAME)
 

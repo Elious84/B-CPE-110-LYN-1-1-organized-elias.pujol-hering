@@ -5,7 +5,10 @@
 ** sort.c
 */
 
+#include <stdio.h>
+
 int sort(void *data, char **args)
 {
+    printf("salut");
     return 0;
 }

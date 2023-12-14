@@ -16,7 +16,7 @@ int count_lignedel(char **args)
     while (args[i] != NULL) {
         i++;
     }
-    if (i != 1) {
+    if (i < 1) {
         return 0;
     }
     return 1;

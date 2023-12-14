@@ -43,30 +43,30 @@ void add2(char **args, int id, arg_t arg)
     my_putchar('\n');
 }
 
-int add5(linked_list_t **begin, char **args, arg_t arg, int id)
+int add5(linked_list_t **begin, char **args, arg_t arg)
 {
     linked_list_t *new_bloc;
+    static int id = 0;
 
     new_bloc = malloc(sizeof(linked_list_t));
     if (my_strmaj(args[arg.i]) == 1 && my_strmin(args[arg.i + 1]) == 1) {
         add4(new_bloc, args, arg, id);
         add2(args, id, arg);
-        id++;
         add3(new_bloc, begin);
     }
+    id = id + 1;
     return 0;
 }
 
 int add(void *data, char **args)
 {
-    static int id = 0;
     arg_t arg;
     linked_list_t **begin = (linked_list_t **)data;
 
     arg.i = 0;
     if (count_ligne(args) == 1) {
         while (args[arg.i] != NULL) {
-            add5(begin, args, arg, id);
+            add5(begin, args, arg);
             arg.i += 2;
         }
     } else {

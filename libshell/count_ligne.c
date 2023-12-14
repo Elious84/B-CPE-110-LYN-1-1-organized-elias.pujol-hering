@@ -16,7 +16,7 @@ int count_ligne(char **args)
     while (args[i] != NULL) {
         i++;
     }
-    if (i != 2) {
+    if (i < 2) {
         return 0;
     }
     return 1;

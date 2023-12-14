@@ -9,6 +9,7 @@
 SRC_MYLS	=	main.c \
 				libshell/count_ligne.c \
 				libshell/add.c \
+				libshell/count_lignedel.c \
 				libshell/delete.c \
 				libshell/disp.c \
 				libshell/my_strmaj.c \

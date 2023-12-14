@@ -39,7 +39,7 @@ void add2(char **args, int id, arg_t arg)
     my_putstr(args[arg.i + 1]);
     my_putchar('"');
     my_putchar(' ');
-    my_putstr("added");
+    my_putstr("added.");
     my_putchar('\n');
 }
 
@@ -69,6 +69,8 @@ int add(void *data, char **args)
             add5(begin, args, arg, id);
             arg.i += 2;
         }
+    } else {
+        return 84;
     }
     return 0;
 }

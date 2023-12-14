@@ -13,6 +13,5 @@ int main(void)
 {
     linked_list_t *list = NULL;
 
-    workshop_shell(&list);
-    return 0;
+    return workshop_shell(&list);
 }

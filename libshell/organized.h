@@ -21,6 +21,7 @@ typedef struct linked_list_s {
     struct linked_list_s *next;
 } linked_list_t;
 
+int count_lignedel(char **args);
 int count_ligne(char **args);
 int my_atoi(const char *str);
 int my_strlen(char const *str);

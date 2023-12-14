@@ -18,12 +18,12 @@ int disp(void *data, char **args)
         exit(84);
     }
     while (current != NULL) {
-        my_putstr(current->data);
+        my_putstr(current->type);
         my_putstr(" n°");
         my_put_nbr(current->id);
         my_putstr(" - ");
         my_putchar('"');
-        my_putstr(current->element);
+        my_putstr(current->name);
         my_putchar('"');
         my_putchar('\n');
         current = current->next;

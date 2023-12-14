@@ -14,12 +14,14 @@ typedef struct arg {
 } arg_t;
 
 typedef struct linked_list_s {
-    char *data;
-    char *element;
+    char *type;
+    char *name;
     int id;
+    struct linked_list *prev;
     struct linked_list_s *next;
 } linked_list_t;
 
+int count_ligne(char **args);
 int my_atoi(const char *str);
 int my_strlen(char const *str);
 int my_putstr(char const *str);

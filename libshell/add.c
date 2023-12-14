@@ -10,9 +10,17 @@
 #include <stdio.h>
 #include <string.h>
 
+int add4(linked_list_t *new_bloc, char **args, arg_t arg, int id)
+{
+    new_bloc->type = my_strdup(args[arg.i]);
+    new_bloc->name = my_strdup(args[arg.i + 1]);
+    new_bloc->id = id;
+    return 0;
+}
+
 int add3(linked_list_t *new_bloc, linked_list_t **begin)
 {
-    if (new_bloc->data == NULL) {
+    if (new_bloc->type == NULL) {
         free(new_bloc);
         return 84;
     }
@@ -21,7 +29,7 @@ int add3(linked_list_t *new_bloc, linked_list_t **begin)
     return 0;
 }
 
-void add2(void *data, char **args, int id, arg_t arg)
+void add2(char **args, int id, arg_t arg)
 {
     my_putstr(args[arg.i]);
     my_putstr(" n°");
@@ -35,25 +43,32 @@ void add2(void *data, char **args, int id, arg_t arg)
     my_putchar('\n');
 }
 
+int add5(linked_list_t **begin, char **args, arg_t arg, int id)
+{
+    linked_list_t *new_bloc;
+
+    new_bloc = malloc(sizeof(linked_list_t));
+    if (my_strmaj(args[arg.i]) == 1 && my_strmin(args[arg.i + 1]) == 1) {
+        add4(new_bloc, args, arg, id);
+        add2(args, id, arg);
+        id++;
+        add3(new_bloc, begin);
+    }
+    return 0;
+}
+
 int add(void *data, char **args)
 {
     static int id = 0;
     arg_t arg;
     linked_list_t **begin = (linked_list_t **)data;
-    linked_list_t *new_bloc;
 
     arg.i = 0;
-    while (args[arg.i] != NULL) {
-        new_bloc = malloc(sizeof(linked_list_t));
-        if (my_strmaj(args[arg.i]) == 1 && my_strmin(args[arg.i + 1]) == 1) {
-            new_bloc->data = my_strdup(args[arg.i]);
-            new_bloc->element = my_strdup(args[arg.i + 1]);
-            new_bloc->id = id;
-            add2(data, args, id, arg);
-            id++;
-            add3(new_bloc, begin);
+    if (count_ligne(args) == 1) {
+        while (args[arg.i] != NULL) {
+            add5(begin, args, arg, id);
+            arg.i += 2;
         }
-        arg.i += 2;
     }
     return 0;
 }

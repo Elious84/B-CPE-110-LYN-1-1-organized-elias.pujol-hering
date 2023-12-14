@@ -12,12 +12,12 @@
 
 void del3(linked_list_t *current)
 {
-    my_putstr(current->data);
+    my_putstr(current->type);
     my_putstr(" n°");
     my_put_nbr(current->id);
     my_putstr(" - ");
     my_putchar('"');
-    my_putstr(current->element);
+    my_putstr(current->name);
     my_putchar('"');
     my_putchar(' ');
     my_putstr("deleted");
@@ -32,7 +32,7 @@ void del2(linked_list_t *current, linked_list_t
     } else {
         previous->next = current->next;
     }
-    free(current->data);
+    free(current->type);
     free(current);
 }
 

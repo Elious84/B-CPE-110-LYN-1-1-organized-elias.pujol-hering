@@ -20,11 +20,11 @@ static int type_str(char **str)
     if (size % 2 != 0) {
         return 1;
     }
-    if (my_strcmp(str[0], "ACTUATORS") != 0 &&
-        my_strcmp(str[0], "DEVICES") != 0 &&
-        my_strcmp(str[0], "PROCESSORS") != 0 &&
-        my_strcmp(str[0], "SENSORS") != 0 &&
-        my_strcmp(str[0], "WIRES") != 0) {
+    if (my_strcmp(str[0], "ACTUATOR") != 0 &&
+        my_strcmp(str[0], "DEVICE") != 0 &&
+        my_strcmp(str[0], "PROCESSOR") != 0 &&
+        my_strcmp(str[0], "SENSOR") != 0 &&
+        my_strcmp(str[0], "WIRE") != 0) {
         return 1;
     }
     return 0;

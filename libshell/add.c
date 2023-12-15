@@ -12,12 +12,20 @@
 
 static int type_str(char **str)
 {
-    if (strcmp(str[0], "ACTUATORS") != 0 ||
-        strcmp(str[0], "DEVICES") != 0 ||
-        strcmp(str[0], "PROCESSORS") != 0 ||
-        strcmp(str[0], "SENSORS") != 0 ||
-        strcmp(str[0], "WIRES") != 0) {
-        return 84;
+    int size = 0;
+
+    for (int i = 0; str[i] != NULL; i++) {
+        size++;
+    }
+    if (size % 2 != 0) {
+        return 1;
+    }
+    if (my_strcmp(str[0], "ACTUATORS") != 0 &&
+        my_strcmp(str[0], "DEVICES") != 0 &&
+        my_strcmp(str[0], "PROCESSORS") != 0 &&
+        my_strcmp(str[0], "SENSORS") != 0 &&
+        my_strcmp(str[0], "WIRES") != 0) {
+        return 1;
     }
     return 0;
 }
@@ -71,7 +79,9 @@ int add(void *data, char **args)
     linked_list_t **begin = (linked_list_t **)data;
 
     arg.i = 0;
-    return type_str(args);
+    if (type_str(args) != 0) {
+        return 84;
+    }
     if (count_ligne(args) == 1) {
         while (args[arg.i] != NULL) {
             add5(begin, args, arg);

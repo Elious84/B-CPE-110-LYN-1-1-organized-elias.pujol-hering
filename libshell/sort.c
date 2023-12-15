@@ -13,8 +13,8 @@ int sort(void *data, char **args)
 {
     linked_list_t **begin = (linked_list_t **)data;
 
-    if (*begin == NULL) {
-        return 0;
+    if (args[0] == NULL) {
+        return 84;
     }
     if (my_strcmp(args[0], "NAME") == 0) {
         insertion_sort(begin);

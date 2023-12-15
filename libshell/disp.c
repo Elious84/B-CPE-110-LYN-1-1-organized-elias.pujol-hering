@@ -14,7 +14,7 @@ int disp(void *data, char **args)
     linked_list_t **begin = (linked_list_t **)data;
     linked_list_t *current = *begin;
 
-    if (data == NULL) {
+    if (begin == NULL) {
         exit(84);
     }
     while (current != NULL) {

@@ -10,6 +10,22 @@
 #include <stdio.h>
 #include <string.h>
 
+static int type_strdel(char **str)
+{
+    int size = 0;
+
+    for (int i = 0; str[i] != NULL; i++) {
+        size++;
+        if (str[i][0] < 48 || str[i][0] > 57) {
+            return 1;
+        }
+    }
+    if (size < 1) {
+        return 1;
+    }
+    return 0;
+}
+
 void del3(linked_list_t *current)
 {
     my_putstr(current->type);
@@ -51,6 +67,9 @@ int del(void *data, char **args)
     linked_list_t *current = *begin;
     linked_list_t *previous = NULL;
 
+    if (type_strdel(args) != 0) {
+        return 84;
+    }
     if (count_lignedel(args) == 1) {
         while (current != NULL) {
             del4(current, previous, begin, args);

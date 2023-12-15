@@ -10,7 +10,19 @@
 #include <stdio.h>
 #include <string.h>
 
-linked_list_t add4(linked_list_t *new_bloc, char **args, arg_t arg, int id)
+static int type_str(char **str)
+{
+    if (strcmp(str[0], "ACTUATORS") != 0 ||
+        strcmp(str[0], "DEVICES") != 0 ||
+        strcmp(str[0], "PROCESSORS") != 0 ||
+        strcmp(str[0], "SENSORS") != 0 ||
+        strcmp(str[0], "WIRES") != 0) {
+        return 84;
+    }
+    return 0;
+}
+
+void add4(linked_list_t *new_bloc, char **args, arg_t arg, int id)
 {
     new_bloc->type = my_strdup(args[arg.i]);
     new_bloc->name = my_strdup(args[arg.i + 1]);
@@ -59,6 +71,7 @@ int add(void *data, char **args)
     linked_list_t **begin = (linked_list_t **)data;
 
     arg.i = 0;
+    return type_str(args);
     if (count_ligne(args) == 1) {
         while (args[arg.i] != NULL) {
             add5(begin, args, arg);

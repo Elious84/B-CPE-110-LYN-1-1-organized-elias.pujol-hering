@@ -9,7 +9,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "organized.h"
-
 int sort(void *data, char **args)
 {
     linked_list_t **begin = (linked_list_t **)data;

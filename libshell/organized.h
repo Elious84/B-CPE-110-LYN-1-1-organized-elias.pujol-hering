@@ -23,6 +23,7 @@ typedef struct linked_list_s {
 
 void insertion_sort(linked_list_t **begin);
 void insertion_id(linked_list_t **begin);
+void insertion_args(linked_list_t **begin, char *str);
 int my_strcmp2(const char *s1, const char *s2);
 int my_strcmp(const char *s1, const char *s2);
 int count_lignedel(char **args);

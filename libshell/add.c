@@ -10,20 +10,15 @@
 #include <stdio.h>
 #include <string.h>
 
-int add4(linked_list_t *new_bloc, char **args, arg_t arg, int id)
+linked_list_t add4(linked_list_t *new_bloc, char **args, arg_t arg, int id)
 {
     new_bloc->type = my_strdup(args[arg.i]);
     new_bloc->name = my_strdup(args[arg.i + 1]);
     new_bloc->id = id;
-    return 0;
 }
 
 int add3(linked_list_t *new_bloc, linked_list_t **begin)
 {
-    if (new_bloc->type == NULL) {
-        free(new_bloc);
-        return 84;
-    }
     new_bloc->next = *begin;
     *begin = new_bloc;
     return 0;

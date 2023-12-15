@@ -10,12 +10,12 @@
 #include <string.h>
 #include "organized.h"
 
-void insert_nodetype(linked_list_t **begin, linked_list_t *node)
+void insert_node2(linked_list_t **begin, linked_list_t *node)
 {
     linked_list_t *current = *begin;
 
     while (current->next != NULL &&
-        my_strcmp(current->next->name, node->name) == 1) {
+        my_strcmp(current->next->name, node->name) < 0) {
         current = current->next;
     }
     node->next = current->next;
@@ -28,7 +28,7 @@ void insert_node(linked_list_t **begin, linked_list_t *node)
         node->next = *begin;
         *begin = node;
     } else {
-        insert_nodetype(begin, node);
+        insert_node2(begin, node);
     }
 }
 

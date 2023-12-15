@@ -24,7 +24,7 @@ void insert_nodetype(linked_list_t **begin, linked_list_t *node)
 
 void insert_node(linked_list_t **begin, linked_list_t *node)
 {
-    if (*begin == NULL || strcmp((*begin)->name, node->name) >= 0) {
+    if (*begin == NULL || my_strcmp((*begin)->name, node->name) >= 0) {
         node->next = *begin;
         *begin = node;
     } else {

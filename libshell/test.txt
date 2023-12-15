@@ -1,4 +1,0 @@
-add WIRE a, WIRE b, ACTUATOR c, WIRE d, WIRE e
-sort NAME
-disp
-exit

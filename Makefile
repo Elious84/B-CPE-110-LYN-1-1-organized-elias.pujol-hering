@@ -12,6 +12,8 @@ SRC_MYLS	=	main.c \
 				libshell/count_lignedel.c \
 				libshell/delete.c \
 				libshell/disp.c \
+				libshell/sort_id.c \
+				libshell/sort_name.c \
 				libshell/my_strcmp.c \
 				libshell/my_strmaj.c \
 				libshell/my_strmin.c \

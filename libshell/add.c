@@ -78,6 +78,9 @@ int add(void *data, char **args)
     arg_t arg;
     linked_list_t **begin = (linked_list_t **)data;
 
+    if (args[0] == NULL) {
+        return 84;
+    }
     arg.i = 0;
     if (type_str(args) != 0) {
         return 84;
